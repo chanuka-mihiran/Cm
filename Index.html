@@ -1,51 +1,53 @@
-<script>
-    // 1. අවශ්‍ය HTML Elements ලබා ගැනීම
-    const taskInput = document.getElementById('taskInput');
-    const addTaskBtn = document.getElementById('addTaskBtn');
-    const taskList = document.getElementById('taskList');
-
-    // 2. Button එක Click කළ විට task එකක් එකතු කිරීමට function එකක්
-    addTaskBtn.addEventListener('click', addTask);
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>වානූකේ ගැලරිය</title>
     
-    // Enter යතුර එබීමෙන්ද task එකතු කිරීමට
-    taskInput.addEventListener('keypress', function(e) {
-        if (e.key === 'Enter') {
-            addTask();
+    <style>
+        #gallery { 
+            display: none; 
         }
-    });
+    </style>
+</head>
+<body>
 
-    function addTask() {
-        const taskText = taskInput.value.trim();
+    <div id="login">
+        <h2>මුරපදය ඇතුල් කරන්න</h2>
+        <input type="password" id="passwordInput">
+        <button onclick="checkPassword()">ඇතුල් වන්න</button>
+        <p id="message"></p>
+    </div>
 
-        // task එක හිස් නොවන බව පරීක්ෂා කිරීම
-        if (taskText === "") {
-            alert("කරුණාකර කාර්යයක් ඇතුළත් කරන්න!");
-            return;
+    <div id="gallery">
+        <h1>මගේ පුද්ගලික ඡායාරූප</h1>
+        <img src="photo 1.jpg" width="300" alt="Photo 1">
+        <img src="photo2.jpg" width="300" alt="Photo 2">
+    </div>
+
+    <script>
+        // ***ඔබේ රහස් මුරපදය මෙතැනින් වෙනස් කරන්න***
+        const CORRECT_PASSWORD = "MySecretPassword123"; 
+
+        function checkPassword() {
+            // 🔑 පරිශීලකයා ඇතුළු කළ වටිනාකම (.value) නිවැරදිව ලබාගැනීම
+            const input = document.getElementById("passwordInput").value; 
+            
+            const loginDiv = document.getElementById("login");
+            const galleryDiv = document.getElementById("gallery");
+            const message = document.getElementById("message");
+
+            if (input === CORRECT_PASSWORD) {
+                // මුරපදය නිවැරදි නම්: login එක සඟවා gallery එක පෙන්වන්න
+                loginDiv.style.display = 'none'; 
+                galleryDiv.style.display = 'block'; 
+                message.innerText = ""; // error පණිවිඩය ඉවත් කරයි
+            } else {
+                // මුරපදය වැරදි නම්: error පණිවිඩය පෙන්වන්න
+                message.innerText = "වැරදි මුරපදයක්. නැවත උත්සාහ කරන්න.";
+            }
         }
-
-        // 3. නව task එක සඳහා <li> element එකක් නිර්මාණය කිරීම
-        const listItem = document.createElement('li');
-        
-        // Task එකේ text එක සහ Delete button එක එකතු කිරීම
-        listItem.innerHTML = `
-            <span>${taskText}</span>
-            <button class="deleteBtn">මකන්න</button>
-        `;
-
-        // 4. Delete button එකට ක්‍රියාකාරීත්වය එකතු කිරීම
-        listItem.querySelector('.deleteBtn').addEventListener('click', function() {
-            taskList.removeChild(listItem);
-        });
-        
-        // Task එක click කළ විට සම්පූර්ණ කළ (Completed) බව සලකුණු කිරීමට
-        listItem.addEventListener('click', function() {
-            listItem.classList.toggle('completed');
-        });
-
-        // 5. නව task එක ලැයිස්තුවට එකතු කිරීම
-        taskList.appendChild(listItem);
-
-        // 6. Input field එක හිස් කිරීම
-        taskInput.value = '';
-    }
-</script>
+    </script>
+</body>
+</html>
