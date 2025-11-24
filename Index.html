@@ -1,0 +1,51 @@
+<script>
+    // 1. අවශ්‍ය HTML Elements ලබා ගැනීම
+    const taskInput = document.getElementById('taskInput');
+    const addTaskBtn = document.getElementById('addTaskBtn');
+    const taskList = document.getElementById('taskList');
+
+    // 2. Button එක Click කළ විට task එකක් එකතු කිරීමට function එකක්
+    addTaskBtn.addEventListener('click', addTask);
+    
+    // Enter යතුර එබීමෙන්ද task එකතු කිරීමට
+    taskInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            addTask();
+        }
+    });
+
+    function addTask() {
+        const taskText = taskInput.value.trim();
+
+        // task එක හිස් නොවන බව පරීක්ෂා කිරීම
+        if (taskText === "") {
+            alert("කරුණාකර කාර්යයක් ඇතුළත් කරන්න!");
+            return;
+        }
+
+        // 3. නව task එක සඳහා <li> element එකක් නිර්මාණය කිරීම
+        const listItem = document.createElement('li');
+        
+        // Task එකේ text එක සහ Delete button එක එකතු කිරීම
+        listItem.innerHTML = `
+            <span>${taskText}</span>
+            <button class="deleteBtn">මකන්න</button>
+        `;
+
+        // 4. Delete button එකට ක්‍රියාකාරීත්වය එකතු කිරීම
+        listItem.querySelector('.deleteBtn').addEventListener('click', function() {
+            taskList.removeChild(listItem);
+        });
+        
+        // Task එක click කළ විට සම්පූර්ණ කළ (Completed) බව සලකුණු කිරීමට
+        listItem.addEventListener('click', function() {
+            listItem.classList.toggle('completed');
+        });
+
+        // 5. නව task එක ලැයිස්තුවට එකතු කිරීම
+        taskList.appendChild(listItem);
+
+        // 6. Input field එක හිස් කිරීම
+        taskInput.value = '';
+    }
+</script>
